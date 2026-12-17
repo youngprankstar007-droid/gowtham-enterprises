@@ -1,4 +1,4 @@
-import { createClientFromRequest, getAccessToken } from "@base44/sdk";
+import { createClientFromRequest, getAccessToken } from "../api/staticbotSdk";
 import { createMiddleware } from "@tanstack/react-start";
 import { getRequest, setResponseStatus } from "@tanstack/react-start/server";
 
