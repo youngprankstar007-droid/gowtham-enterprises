@@ -11,7 +11,6 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "@base44/sdk": "^0.8.67",
     "@base44/vite-plugin": "^1.0.56",
     "@hello-pangea/dnd": "^18.0.1",
     "@hookform/resolvers": "^5.9.1",
@@ -80,7 +79,9 @@
     "tailwindcss-animate": "^1.0.7",
     "three": "^0.171.0",
     "vaul": "^1.1.2",
-    "zod": "~4.6.7"
+    "zod": "~4.6.7",
+    "@staticbot/base44-supabase-shim": "^0.9.6",
+    "@supabase/supabase-js": "^2.45.0"
   },
   "devDependencies": {
     "@cloudflare/vite-plugin": "^1.54.6",
