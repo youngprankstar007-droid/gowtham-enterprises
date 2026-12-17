@@ -1,0 +1,17 @@
+{
+  "name": "DeliveryLedger",
+  "type": "object",
+  "properties": {
+    "party_name": { "type": "string" },
+    "ml_size": { "type": "string" },
+    "die_no": { "type": "string" },
+    "bundles_delivered": { "type": "number" },
+    "weight_kg": { "type": "number" },
+    "reel_count": { "type": "number" },
+    "reel_numbers": { "type": "array", "items": { "type": "string" } },
+    "recorded_by": { "type": "string" },
+    "recorded_by_email": { "type": "string" },
+    "recorded_at": { "type": "string" }
+  },
+  "required": ["recorded_at"]
+}
