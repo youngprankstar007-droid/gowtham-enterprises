@@ -1,7 +1,6 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { requireUser } from "@/lib/auth-middleware";
-import { appendDeliveryToSheet, getDeliverySheetLink } from "@/lib/delivery-sheet.server";
 
 const DAY_MS = 24 * 60 * 60 * 1000;
 const PURGE_DAYS = 30;
@@ -464,7 +463,7 @@ export const getDeliveryBoard = createServerFn({ method: "GET" })
       pendingReels: pending.length,
       deliveredReels: delivered.length,
       purged,
-      sheet_url: await getDeliverySheetLink(sr),
+      ledger: await rows(sr.entities.DeliveryLedger.filter({}, { sort: "-recorded_at", limit: 1000 })),
       totals: {
         ...totals,
         remaining_bundles: totals.packed_bundles - totals.delivered_bundles,
@@ -534,12 +533,20 @@ export const recordDelivery = createServerFn({ method: "POST" })
       weight,
     };
 
-    await sendDeliveryAlert(context, alert);
-    await appendDeliveryToSheet(sr, {
-      ...alert,
-      reels: openRows.length,
-      by: context.user?.full_name || context.user?.email || "",
+    await sr.entities.DeliveryLedger.create({
+      party_name: alert.party,
+      ml_size: alert.ml,
+      die_no: alert.dies.join(", "),
+      bundles_delivered: bundles,
+      weight_kg: weight,
+      reel_count: openRows.length,
+      reel_numbers: openRows.map(({ reel }) => String(reel.reel_no || reel.id)),
+      recorded_by: context.user?.full_name || context.user?.email || "",
+      recorded_by_email: context.user?.email || "",
+      recorded_at: new Date().toISOString(),
     });
+
+    await sendDeliveryAlert(context, alert);
 
     return { delivered_bundles: bundles, delivered_kg: weight, reels: openRows.length };
   });
@@ -557,6 +564,21 @@ export const markDelivered = createServerFn({ method: "POST" })
 
     const deliveredAt = new Date();
     const purgeAt = new Date(deliveredAt.getTime() + PURGE_DAYS * DAY_MS).toISOString();
+    const ledgerBundles = reels.reduce((sum, reel) => sum + Math.max(0, (Number(reel.bundles_packed) || 0) - (Number(reel.delivered_bundles) || 0)), 0);
+    const ledgerWeight = round(reels.reduce((sum, reel) => sum + Math.max(0, (Number(reel.packed_kg) || 0) - (Number(reel.delivered_kg) || 0)), 0));
+
+    await sr.entities.DeliveryLedger.create({
+      party_name: reels.find((reel) => reel.party_name)?.party_name || "",
+      ml_size: reels[0]?.ml_category || "",
+      die_no: [...new Set(reels.map((reel) => reel.die_no).filter(Boolean))].join(", "),
+      bundles_delivered: ledgerBundles,
+      weight_kg: ledgerWeight,
+      reel_count: reels.length,
+      reel_numbers: reels.map((reel) => String(reel.reel_no || reel.id)),
+      recorded_by: context.user?.full_name || context.user?.email || "",
+      recorded_by_email: context.user?.email || "",
+      recorded_at: deliveredAt.toISOString(),
+    });
 
     for (const reel of reels) {
       await sr.entities.Reel.update(reel.id, {
