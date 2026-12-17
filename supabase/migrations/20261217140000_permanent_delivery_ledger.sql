@@ -12,6 +12,8 @@ CREATE TABLE IF NOT EXISTS public.delivery_ledger (
   recorded_by text NOT NULL DEFAULT '',
   recorded_by_email text NOT NULL DEFAULT '',
   recorded_at timestamptz NOT NULL DEFAULT now(),
+  created_by_id text,
+  created_by text,
   created_date timestamptz NOT NULL DEFAULT now(),
   updated_date timestamptz NOT NULL DEFAULT now()
 );
