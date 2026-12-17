@@ -1,0 +1,238 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 38 44% 97%;
+    --foreground: 24 22% 11%;
+    --card: 0 0% 100%;
+    --card-foreground: 24 22% 11%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 24 22% 11%;
+    --primary: 17 88% 48%;
+    --primary-foreground: 40 100% 98%;
+    --secondary: 38 32% 92%;
+    --secondary-foreground: 24 22% 16%;
+    --muted: 38 28% 93%;
+    --muted-foreground: 28 10% 42%;
+    --accent: 190 32% 20%;
+    --accent-foreground: 40 100% 97%;
+    --destructive: 0 72% 46%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 34 22% 87%;
+    --input: 34 22% 85%;
+    --ring: 17 88% 48%;
+    --chart-1: 17 88% 48%;
+    --chart-2: 190 32% 30%;
+    --chart-3: 38 60% 55%;
+    --chart-4: 150 40% 40%;
+    --chart-5: 280 35% 55%;
+    --radius: 0.9rem;
+    --font-heading: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+    --font-body: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+    --font-display: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+    --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    --sidebar-background: 38 40% 95%;
+    --sidebar-foreground: 24 22% 16%;
+    --sidebar-primary: 17 88% 48%;
+    --sidebar-primary-foreground: 40 100% 98%;
+    --sidebar-accent: 38 30% 90%;
+    --sidebar-accent-foreground: 24 22% 16%;
+    --sidebar-border: 34 22% 87%;
+    --sidebar-ring: 17 88% 48%;
+  }
+
+  .dark {
+    --background: 24 18% 8%;
+    --foreground: 38 30% 96%;
+    --card: 24 16% 11%;
+    --card-foreground: 38 30% 96%;
+    --popover: 24 16% 11%;
+    --popover-foreground: 38 30% 96%;
+    --primary: 17 88% 52%;
+    --primary-foreground: 24 20% 8%;
+    --secondary: 24 12% 17%;
+    --secondary-foreground: 38 30% 96%;
+    --muted: 24 12% 17%;
+    --muted-foreground: 34 12% 65%;
+    --accent: 190 30% 25%;
+    --accent-foreground: 40 100% 97%;
+    --destructive: 0 62% 42%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 24 12% 20%;
+    --input: 24 12% 22%;
+    --ring: 17 88% 52%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  html {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    @apply bg-background text-foreground font-body antialiased;
+    font-feature-settings: "ss01" on, "cv01" on;
+    transition: background-color 400ms ease, color 400ms ease;
+  }
+
+  ::selection {
+    @apply bg-primary/20;
+  }
+}
+
+@layer utilities {
+  .num {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.02em;
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .paper-grid {
+    background-image:
+      radial-gradient(circle at 1px 1px, hsl(var(--foreground) / 0.06) 1px, transparent 0);
+    background-size: 22px 22px;
+  }
+
+  .animate-fade-up {
+    animation: fade-up 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  .animate-cinematic {
+    animation: cinematic-in 0.3s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  .animate-flash {
+    animation: cinematic-flash 0.4s ease-out both;
+  }
+
+  .animate-sweep {
+    animation: cinematic-sweep 0.45s cubic-bezier(0.4, 0, 0.2, 1) both;
+  }
+
+  .animate-pending-bar {
+    animation: pending-bar 0.9s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  }
+
+  .cinematic-flash {
+    background: radial-gradient(circle at 50% 15%, hsl(var(--primary) / 0.22), transparent 62%);
+  }
+
+  .cinematic-sweep {
+    background: linear-gradient(
+      90deg,
+      transparent,
+      hsl(var(--primary) / 0.3),
+      hsl(var(--primary) / 0.05),
+      transparent
+    );
+  }
+
+  .animate-fade-in {
+    animation: fade-in 0.6s ease both;
+  }
+
+  .stagger-1 {
+    animation-delay: 70ms;
+  }
+
+  .stagger-2 {
+    animation-delay: 140ms;
+  }
+
+  .stagger-3 {
+    animation-delay: 210ms;
+  }
+
+  .stagger-4 {
+    animation-delay: 280ms;
+  }
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes cinematic-in {
+  0% {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pending-bar {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(320%);
+  }
+}
+
+@keyframes cinematic-flash {
+  0% {
+    opacity: 0.95;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes cinematic-sweep {
+  0% {
+    opacity: 0;
+    transform: translateX(-120%) skewX(-10deg);
+  }
+  25% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(360%) skewX(-10deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-cinematic,
+  .animate-flash,
+  .animate-sweep,
+  .animate-pending-bar,
+  .animate-fade-up,
+  .animate-fade-in {
+    animation: none;
+  }
+}

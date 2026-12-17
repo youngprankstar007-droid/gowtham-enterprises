@@ -1,0 +1,94 @@
+{
+  "name": "PackingEntry",
+  "type": "object",
+  "properties": {
+    "reel_id": {
+      "type": "string"
+    },
+    "reel_no": {
+      "type": "string"
+    },
+    "ml_category": {
+      "type": "string"
+    },
+    "lines": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "weight_kg": {
+            "type": "number"
+          },
+          "bundles": {
+            "type": "number"
+          }
+        }
+      },
+      "description": "Weight per bundle x number of bundles"
+    },
+    "net_kg": {
+      "type": "number",
+      "description": "Total net weight packed in this entry"
+    },
+    "bundles": {
+      "type": "number"
+    },
+    "wastage_kg": {
+      "type": "number"
+    },
+    "note": {
+      "type": "string"
+    },
+    "packed_by": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "reel_id"
+  ],
+  "rls": {
+    "read": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "create": {
+      "$or": [
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "user_condition": {
+            "role": "user"
+          }
+        }
+      ]
+    },
+    "update": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

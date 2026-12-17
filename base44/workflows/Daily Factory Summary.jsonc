@@ -1,0 +1,45 @@
+{
+  "description": "Every night at 11:50 PM IST, mails the admin a summary of the day: reels received, production, packing and deliveries.",
+  "trigger": {
+    "condition": null,
+    "config": {
+      "trigger_type": "scheduled",
+      "events": [],
+      "schedule_mode": "recurring",
+      "cron_expression": "50 23 * * *",
+      "one_time_date": null,
+      "timezone": "Asia/Kolkata",
+      "interval_value": null,
+      "interval_unit": null,
+      "interval_anchor": null,
+      "ends_type": "never",
+      "ends_on_date": null,
+      "ends_after_count": null
+    }
+  },
+  "name": "Daily Factory Summary",
+  "definition": {
+    "document": {
+      "dsl": "1.0.0",
+      "name": "daily_factory_summary",
+      "version": "1.0",
+      "namespace": "base44"
+    },
+    "do": [
+      {
+        "send_summary": {
+          "call": "invoke_server_route",
+          "with": {
+            "path": "/api/daily-summary",
+            "body": {}
+          },
+          "then": "end",
+          "x-base44": {
+            "title": "Build and send the daily summary",
+            "description": "Today's intake, production, packing and deliveries, mailed to the admin"
+          }
+        }
+      }
+    ]
+  }
+}

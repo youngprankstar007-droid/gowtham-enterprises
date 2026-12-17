@@ -1,0 +1,51 @@
+{
+  "name": "AppState",
+  "type": "object",
+  "properties": {
+    "update_active": {
+      "type": "boolean",
+      "default": false,
+      "description": "True while the update window is running"
+    },
+    "update_until": {
+      "type": "string",
+      "format": "date-time",
+      "description": "When the update window ends and the app reopens"
+    },
+    "started_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "When the update window was started"
+    },
+    "message": {
+      "type": "string",
+      "description": "Text shown on the update screen"
+    },
+    "started_by": {
+      "type": "string"
+    }
+  },
+  "rls": {
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  },
+  "required": []
+}

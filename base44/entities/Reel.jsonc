@@ -1,0 +1,161 @@
+{
+  "name": "Reel",
+  "type": "object",
+  "properties": {
+    "reel_no": {
+      "type": "string",
+      "description": "Reel number written on the reel"
+    },
+    "company": {
+      "type": "string",
+      "enum": [
+        "WC PRIME",
+        "SPB PRIME",
+        "WC FRIMA",
+        "ITC BIO MINI"
+      ],
+      "enumColors": [
+        "blue",
+        "purple",
+        "pink",
+        "green"
+      ],
+      "description": "Paper reel supplier category"
+    },
+    "size": {
+      "type": "string",
+      "description": "Reel size as written on the reel"
+    },
+    "gsm": {
+      "type": "number",
+      "description": "Paper GSM of the reel"
+    },
+    "weight_kg": {
+      "type": "number",
+      "description": "Reel weight in kg"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "in_stock",
+        "processing",
+        "packing",
+        "packed",
+        "delivered"
+      ],
+      "enumColors": [
+        "gray",
+        "yellow",
+        "blue",
+        "green",
+        "red"
+      ],
+      "default": "in_stock",
+      "description": "Where the reel is in the factory"
+    },
+    "ml_category": {
+      "type": "string",
+      "description": "Cup ml category being produced from this reel"
+    },
+    "die_no": {
+      "type": "string",
+      "description": "Die number the reel is punched in"
+    },
+    "production_started_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "production_completed_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "started_by": {
+      "type": "string"
+    },
+    "packed_kg": {
+      "type": "number",
+      "default": 0,
+      "description": "Total net weight packed from this reel"
+    },
+    "wastage_kg": {
+      "type": "number",
+      "default": 0,
+      "description": "Total wastage recorded against this reel"
+    },
+    "bundles_packed": {
+      "type": "number",
+      "default": 0
+    },
+    "delivered_bundles": {
+      "type": "number",
+      "default": 0
+    },
+    "delivered_kg": {
+      "type": "number",
+      "default": 0
+    },
+    "party_name": {
+      "type": "string",
+      "description": "Party who bought the delivered stock from the company"
+    },
+    "delivered_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "purge_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Delivered reels are deleted from the server after this time"
+    }
+  },
+  "required": [
+    "reel_no",
+    "company",
+    "weight_kg"
+  ],
+  "rls": {
+    "read": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "create": {
+      "$or": [
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "user_condition": {
+            "role": "user"
+          }
+        }
+      ]
+    },
+    "update": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

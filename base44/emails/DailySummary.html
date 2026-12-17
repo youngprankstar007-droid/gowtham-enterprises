@@ -1,0 +1,98 @@
+<mjml>
+  <mj-head>
+    <mj-title>Factory summary · {{date_label}}</mj-title>
+    <mj-preview>{{note}}</mj-preview>
+    <mj-attributes>
+      <mj-all font-family="'Plus Jakarta Sans', Arial, Helvetica, sans-serif" />
+      <mj-text color="#221b16" font-size="14px" line-height="1.6" padding="0" />
+      <mj-section padding="0 32px" />
+      <mj-class name="eyebrow" color="#766a60" font-size="11px" font-weight="700" letter-spacing="1.5px" text-transform="uppercase" />
+      <mj-class name="h1" font-size="28px" font-weight="800" line-height="1.2" />
+      <mj-class name="h2" font-size="17px" font-weight="800" />
+      <mj-class name="stat" font-size="24px" font-weight="800" />
+      <mj-class name="muted" color="#766a60" font-size="12px" />
+    </mj-attributes>
+  </mj-head>
+  <mj-body background-color="#fbf8f4" width="600px">
+    <mj-section background-color="#e64c0f" padding="18px 32px">
+      <mj-column width="45%">
+        <mj-image src="https://media.base44.com/images/public/6b1fbb88adc88fadb045fd23/fd29f450f504131903a6c2d34f906436_gowtham-app-icon-64.png" width="34px" align="left" alt="Gowtham Enterprises" />
+      </mj-column>
+      <mj-column width="55%">
+        <mj-text align="right" color="#000000" font-size="12px" font-weight="800" letter-spacing="1px" padding="10px 0 0">GOWTHAM ENTERPRISES</mj-text>
+      </mj-column>
+    </mj-section>
+
+    <mj-section padding="28px 32px 4px">
+      <mj-column>
+        <mj-text mj-class="eyebrow">End of day report</mj-text>
+        <mj-text mj-class="h1" padding="8px 0 0">Daily factory summary</mj-text>
+        <mj-text mj-class="muted" padding="8px 0 0">{{date_label}} · 11:50 PM IST</mj-text>
+      </mj-column>
+    </mj-section>
+
+    <mj-section background-color="#ffffff" padding="20px 32px">
+      <mj-column>
+        <mj-text>{{note}}</mj-text>
+      </mj-column>
+    </mj-section>
+
+    <mj-section padding="26px 32px 6px">
+      <mj-column>
+        <mj-text mj-class="eyebrow" padding="0 0 14px">Today at a glance</mj-text>
+      </mj-column>
+      <mj-group>
+        <mj-column width="33.33%">
+          <mj-text mj-class="stat">{{intake_reels}} reels</mj-text>
+          <mj-text mj-class="muted" padding="4px 0 0">{{intake_kg}} received</mj-text>
+          <mj-text mj-class="muted" padding="4px 0 0">{{intake_breakdown}}</mj-text>
+        </mj-column>
+        <mj-column width="33.33%">
+          <mj-text mj-class="stat">{{prod_completed}} done</mj-text>
+          <mj-text mj-class="muted" padding="4px 0 0">{{prod_started}} started in production</mj-text>
+        </mj-column>
+        <mj-column width="33.33%">
+          <mj-text mj-class="stat">{{pack_bundles}} bdl</mj-text>
+          <mj-text mj-class="muted" padding="4px 0 0">{{pack_kg}} net packed</mj-text>
+          <mj-text mj-class="muted" padding="4px 0 0">{{pack_waste}} wastage</mj-text>
+        </mj-column>
+      </mj-group>
+    </mj-section>
+
+    <mj-section background-color="#ffffff" padding="24px 32px">
+      <mj-column>
+        <mj-text mj-class="eyebrow" padding="0 0 10px">Deliveries today</mj-text>
+        <mj-text mj-class="h2">{{del_bundles}} bundles · {{del_kg}}</mj-text>
+        <mj-text mj-class="muted" padding="6px 0 0">Party: {{del_parties}}</mj-text>
+      </mj-column>
+    </mj-section>
+
+    <mj-section background-color="#fbf8f4" padding="24px 32px">
+      <mj-column>
+        <mj-text mj-class="eyebrow" padding="0 0 14px">Live on the floor</mj-text>
+      </mj-column>
+      <mj-group>
+        <mj-column width="50%">
+          <mj-text mj-class="stat">{{stock_reels}} reels</mj-text>
+          <mj-text mj-class="muted" padding="4px 0 0">in stock · {{stock_kg}}</mj-text>
+        </mj-column>
+        <mj-column width="50%">
+          <mj-text mj-class="stat">{{awaiting_kg}}</mj-text>
+          <mj-text mj-class="muted" padding="4px 0 0">packed, waiting for delivery</mj-text>
+        </mj-column>
+      </mj-group>
+      <mj-column>
+        <mj-divider border-color="#e5e7eb" border-width="1px" padding="18px 0" />
+        <mj-text mj-class="muted">{{live_production}} reels in production · {{live_packing}} reels in packing · {{delivered_reels}} delivered reels clearing in 30 days</mj-text>
+      </mj-column>
+    </mj-section>
+
+    <mj-section background-color="#221b16" padding="26px 32px">
+      <mj-column>
+        <mj-text color="#fbf8f4" font-size="12px" font-weight="700">GOWTHAM ENTERPRISES · paper cup raw material</mj-text>
+        <mj-button href="https://gamescrow.in" background-color="#e64c0f" color="#000000" border-radius="12px" font-weight="700" align="left" inner-padding="12px 22px" padding="16px 0 0">Open the factory app</mj-button>
+        <mj-text color="#766a60" font-size="11px" padding="16px 0 0">This summary is sent to the factory admin only, every day at 11:50 PM IST.</mj-text>
+      </mj-column>
+    </mj-section>
+  </mj-body>
+</mjml>
