@@ -1,7 +1,7 @@
 -- Permanent, append-only delivery ledger. Reel records may still be purged after 30 days;
 -- this separate ledger is retained independently and is never auto-deleted.
 CREATE TABLE IF NOT EXISTS public.delivery_ledger (
-  id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+  id text PRIMARY KEY DEFAULT gen_random_uuid()::text,
   party_name text NOT NULL DEFAULT '',
   ml_size text NOT NULL DEFAULT '',
   die_no text NOT NULL DEFAULT '',
