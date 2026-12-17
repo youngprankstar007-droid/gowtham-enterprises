@@ -14,7 +14,6 @@ import StatCard from "@/components/StatCard";
 import ActionTile from "@/components/ActionTile";
 import StatusPill from "@/components/StatusPill";
 import EmptyState from "@/components/EmptyState";
-import UpdateModeCard from "@/components/UpdateModeCard";
 import { isOwnerEmail } from "@/lib/update-mode-fns";
 import { useAuth } from "@/lib/AuthContext";
 import { kg } from "@/lib/format";
@@ -166,8 +165,6 @@ function HomePage() {
           )}
         </div>
       </section>
-
-      {isOwner ? <UpdateModeCard /> : null}
 
       {!isAdmin ? (
         <p className="rounded-2xl border border-dashed border-border bg-secondary/50 px-4 py-3 text-[11px] leading-relaxed text-muted-foreground">
