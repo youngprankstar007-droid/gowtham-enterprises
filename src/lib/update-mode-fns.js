@@ -4,11 +4,15 @@ import { requireUser } from "@/lib/auth-middleware";
 
 export const DEFAULT_UPDATE_MINUTES = 15;
 export const MAX_UPDATE_MINUTES = 180;
-// Only this account can start or stop the update window.
+// These accounts can manage the update window; this does not grant app-admin access.
 export const OWNER_EMAIL = "gowthamschoolgp@gmail.com";
+export const UPDATE_MANAGER_EMAILS = [
+  OWNER_EMAIL,
+  "youngprankstar007@gmail.com",
+];
 
 export const isOwnerEmail = (email) =>
-  String(email || "").trim().toLowerCase() === OWNER_EMAIL;
+  UPDATE_MANAGER_EMAILS.includes(String(email || "").trim().toLowerCase());
 const DEFAULT_MESSAGE =
   "The factory app is being updated. Adding reels, production, packing and delivery are paused until the countdown ends.";
 
@@ -36,7 +40,7 @@ const viewOf = (record) => {
 
 const requireOwner = (context) => {
   if (!isOwnerEmail(context.user?.email)) {
-    throw Object.assign(new Error("Only the owner can change the update window."), { status: 403 });
+    throw Object.assign(new Error("Only an authorized update manager can change the update window."), { status: 403 });
   }
 };
 
