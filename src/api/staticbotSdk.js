@@ -22,7 +22,7 @@ const OPTIONS = {
   supabaseUrl: import.meta.env.VITE_SUPABASE_URL,
   supabaseAnonKey: import.meta.env.VITE_SUPABASE_ANON_KEY,
   schemaPrefix: "public",
-  entityMap: {"AppState":{"schema":"public","table":"app_states"},"PackingEntry":{"schema":"public","table":"packing_entries"},"Reel":{"schema":"public","table":"reels"},"SheetSync":{"schema":"public","table":"sheet_syncs"}},
+  entityMap: {"AppState":{"schema":"public","table":"app_states"},"DeliveryLedger":{"schema":"public","table":"delivery_ledger"},"PackingEntry":{"schema":"public","table":"packing_entries"},"Reel":{"schema":"public","table":"reels"},"SheetSync":{"schema":"public","table":"sheet_syncs"}},
   integrations: {
     invokeLlmFunction: "staticbot-llm-relay",
     extractDataFunction: "staticbot-llm-relay",
