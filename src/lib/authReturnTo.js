@@ -16,7 +16,7 @@ const AUTH_PAGES = new Set(["/login", "/register", "/forgot-password", "/reset-p
 export function safeReturnTo(search) {
   if (typeof window === "undefined") return "/";
   const params = new URLSearchParams(search ?? window.location.search);
-  return sanitizeReturnTo(params.get("returnTo") || params.get("from_url"));
+  return sanitizeReturnTo(params.get("returnTo") || params.get("from_url") || params.get("next"));
 }
 
 export function sanitizeReturnTo(raw) {
@@ -26,7 +26,7 @@ export function sanitizeReturnTo(raw) {
     if (url.origin !== window.location.origin) return "/";
     // Bootstrap params must never ride through a login round-trip and get
     // persisted into the fresh session. App-flow params (e.g. the consent ctx) stay.
-    for (const p of ["access_token", "clear_access_token", "app_id", "app_base_url", "functions_version", "from_url", "returnTo"]) {
+    for (const p of ["access_token", "clear_access_token", "app_id", "app_base_url", "functions_version", "from_url", "returnTo", "next"]) {
       url.searchParams.delete(p);
     }
     if (AUTH_PAGES.has(url.pathname.replace(/\/+$/, "") || "/")) return "/";
