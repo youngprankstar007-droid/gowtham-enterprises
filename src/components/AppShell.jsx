@@ -11,6 +11,7 @@ import {
 import { useAuth } from "@/lib/AuthContext";
 import ThemeToggle from "@/components/ThemeToggle";
 import UpdateGuard from "@/components/UpdateGuard";
+import UpdateModeCard from "@/components/UpdateModeCard";
 import { isOwnerEmail } from "@/lib/update-mode-fns";
 import { cn } from "@/lib/utils";
 
@@ -27,7 +28,7 @@ export default function AppShell({ children }) {
   const { user, logout } = useAuth();
   const { pathname } = useLocation();
   const isAdmin = user?.role === "admin";
-  const isOwner = isOwnerEmail(user?.email);
+  const canManageUpdates = isOwnerEmail(user?.email);
   const navigating = useRouterState({ select: (state) => state.isLoading });
 
   const nav = [
@@ -43,7 +44,7 @@ export default function AppShell({ children }) {
   const isActive = (to) => (to === "/" ? pathname === "/" : pathname.startsWith(to));
 
   return (
-    <UpdateGuard isOwner={isOwner}>
+    <UpdateGuard isOwner={canManageUpdates}>
     <div className="min-h-dvh bg-background">
       <header className="sticky top-0 z-30 border-b border-border/70 bg-background/85 backdrop-blur-xl">
         <div className="mx-auto flex h-16 max-w-4xl items-center justify-between gap-4 px-4">
@@ -121,6 +122,7 @@ export default function AppShell({ children }) {
         key={pathname}
         className="animate-cinematic mx-auto w-full max-w-4xl px-4 pb-28 pt-5 md:pb-14"
       >
+        {canManageUpdates ? <div className="mb-5"><UpdateModeCard /></div> : null}
         {children}
       </main>
 
