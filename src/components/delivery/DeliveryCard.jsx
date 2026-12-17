@@ -22,7 +22,7 @@ export default function DeliveryCard({ group }) {
     setBusy(true);
     try {
       await mark({ data: { reel_ids: group.reels.map((reel) => reel.id) } });
-      toast.success(`${group.ml} · die ${group.die_no} marked delivered · deletes in 30 days`);
+      toast.success(`${group.ml} · die ${group.die_no} marked delivered · permanent ledger saved`);
       setConfirming(false);
       router.invalidate();
     } catch (err) {
