@@ -508,9 +508,30 @@ export const recordDelivery = createServerFn({ method: "POST" })
     }
     if (weight > totalKg + EPS) fail(`Only ${totalKg} kg is packed and not delivered.`);
 
+    const alert = {
+      ml: reels[0]?.ml_category || "",
+      dies: [...new Set(reels.map((reel) => reel.die_no).filter(Boolean))],
+      party: data.party_name || reels.find((reel) => reel.party_name)?.party_name || "",
+      bundles,
+      weight,
+    };
+
+    // Write the durable audit row before changing the temporary reel records.
+    await sr.entities.DeliveryLedger.create({
+      party_name: alert.party,
+      ml_size: alert.ml,
+      die_no: alert.dies.join(", "),
+      bundles_delivered: bundles,
+      weight_kg: weight,
+      reel_count: openRows.length,
+      reel_numbers: openRows.map(({ reel }) => String(reel.reel_no || reel.id)),
+      recorded_by: context.user?.full_name || context.user?.email || "",
+      recorded_by_email: context.user?.email || "",
+      recorded_at: new Date().toISOString(),
+    });
+
     let bundleLeft = bundles;
     let kgLeft = weight;
-
     for (const row of openRows) {
       const shareBundles = Math.min(row.leftBundles, bundleLeft);
       const shareKg = round(Math.min(row.leftKg, kgLeft));
@@ -524,27 +545,6 @@ export const recordDelivery = createServerFn({ method: "POST" })
         ...(data.party_name ? { party_name: data.party_name } : {}),
       });
     }
-
-    const alert = {
-      ml: reels[0]?.ml_category || "",
-      dies: [...new Set(reels.map((reel) => reel.die_no).filter(Boolean))],
-      party: data.party_name || reels.find((reel) => reel.party_name)?.party_name || "",
-      bundles,
-      weight,
-    };
-
-    await sr.entities.DeliveryLedger.create({
-      party_name: alert.party,
-      ml_size: alert.ml,
-      die_no: alert.dies.join(", "),
-      bundles_delivered: bundles,
-      weight_kg: weight,
-      reel_count: openRows.length,
-      reel_numbers: openRows.map(({ reel }) => String(reel.reel_no || reel.id)),
-      recorded_by: context.user?.full_name || context.user?.email || "",
-      recorded_by_email: context.user?.email || "",
-      recorded_at: new Date().toISOString(),
-    });
 
     await sendDeliveryAlert(context, alert);
 
